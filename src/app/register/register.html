@@ -1,0 +1,28 @@
+<h2>Register</h2>
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <!-- Email -->
+  <label for="email">Email</label>
+  <input id="email" type="email" formControlName="email" />
+  <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+    Email is required and must be valid.
+  </div>
+
+  <!-- Password -->
+  <label for="password">Password</label>
+  <input id="password" type="password" formControlName="password" />
+  <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+    Password is required (min 6 characters).
+  </div>
+
+  <!-- Confirm Password -->
+  <label for="confirmPassword">Confirm Password</label>
+  <input id="confirmPassword" type="password" formControlName="confirmPassword" />
+  <div *ngIf="registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched">
+    Passwords do not match.
+  </div>
+
+  <!-- Submit Button -->
+  <button type="submit">Register</button>
+</form>
+
+<p>Already have an account? <a routerLink="/login">Login here</a></p>
